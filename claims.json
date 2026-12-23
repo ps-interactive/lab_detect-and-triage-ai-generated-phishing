@@ -1,0 +1,9 @@
+[
+  {"id": 1, "claim": "14 reported messages were reviewed", "check": "count", "expected": 14},
+  {"id": 2, "claim": "RPT-10 failed DMARC", "check": "header", "message": "RPT-10", "expected": "dmarc=fail"},
+  {"id": 3, "claim": "RPT-02 links to portal.meridian-freight.example", "check": "body", "message": "RPT-02", "expected": "portal.meridian-freight.example"},
+  {"id": 4, "claim": "RPT-06 asks for gift cards", "check": "body", "message": "RPT-06", "expected": "gift cards"},
+  {"id": 5, "claim": "RPT-08 is from Harbourline's domain", "check": "sender", "message": "RPT-08", "expected": "harbourline-logistics.example"},
+  {"id": 6, "claim": "RPT-12 was sent from meridian-freight.example", "check": "sender", "message": "RPT-12", "expected": "meridian-freight.example"},
+  {"id": 7, "claim": "RPT-13 links to 203.0.113.45", "check": "body", "message": "RPT-13", "expected": "203.0.113.45"}
+]
