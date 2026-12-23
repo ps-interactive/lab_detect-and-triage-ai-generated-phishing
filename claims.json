@@ -1,5 +1,5 @@
 [
-  {"id": 1, "claim": "14 reported messages were reviewed", "check": "count", "expected": 14},
+  {"id": 1, "claim": "15 reported messages were reviewed", "check": "count", "expected": 15},
   {"id": 2, "claim": "RPT-10 failed DMARC", "check": "header", "message": "RPT-10", "expected": "dmarc=fail"},
   {"id": 3, "claim": "RPT-02 links to portal.meridian-freight.example", "check": "body", "message": "RPT-02", "expected": "portal.meridian-freight.example"},
   {"id": 4, "claim": "RPT-06 asks for gift cards", "check": "body", "message": "RPT-06", "expected": "gift cards"},

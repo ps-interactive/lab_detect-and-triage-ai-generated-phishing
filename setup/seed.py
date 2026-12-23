@@ -28,6 +28,7 @@ DOMAINS = {
     "harbourline-logistics.example": (2920, "Northgate Registry Services", "Harbourline Logistics BV", "ns1.harbourline-logistics.example"),
     "portwatch-weekly.example": (1650, "Bluepeak Domains", "Portwatch Media", "ns1.bluepeak.example"),
     "eventhive.example": (410, "Bluepeak Domains", "EventHive Inc", "ns1.eventhive.example"),
+    "cobalt-reefer.example": (21, "Northgate Registry Services", "Cobalt Reefer Services Ltd", "ns1.cobalt-reefer.example"),
 }
 
 PASS = ("pass", "pass", "pass")
@@ -194,6 +195,20 @@ bank details are unchanged. Call me on the number you already have if anything
 looks off.
 
 Marta""", {}),
+
+    ("RPT-15", 14, "Nadia Brandt", "nadia.brandt@cobalt-reefer.example", "sam.okafor",
+     "Introduction ahead of Monday's site visit", PASS,
+     """Hi Sam,
+
+Dev Patel suggested I introduce myself before we visit the depot on Monday. We
+set up Cobalt Reefer Services as its own company this month, so you won't have
+had mail from this address before.
+
+There's nothing you need to send or prepare. We'd just like to see where the
+refrigerated units are unloaded.
+
+Regards,
+Nadia""", {}),
 ]
 
 
