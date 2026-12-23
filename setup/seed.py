@@ -15,15 +15,15 @@ from email.message import EmailMessage
 from email.utils import format_datetime
 from pathlib import Path
 
-DOMAIN = os.environ.get("LAB_MAIL_DOMAIN", "meridianfreight.example")
-LOOKALIKE = "meridian-freight.example"
+DOMAIN = os.environ.get("LAB_MAIL_DOMAIN", "cratewren.example")
+LOOKALIKE = "crate-wren.example"
 LAB_DIR = Path(__file__).resolve().parent.parent
 MAILDIR = Path.home() / "Maildir"
 NOW = datetime.now(timezone.utc)
 
 # domain: (age in days, registrar, registrant organisation, name server)
 DOMAINS = {
-    DOMAIN: (4380, "Northgate Registry Services", "Meridian Freight Ltd", "ns1." + DOMAIN),
+    DOMAIN: (4380, "Northgate Registry Services", "Cratewren Logistics", "ns1." + DOMAIN),
     LOOKALIKE: (6, "QuickName Online", "Withheld for privacy", "ns1.parkfast.example"),
     "harbourline-logistics.example": (2920, "Northgate Registry Services", "Harbourline Logistics BV", "ns1.harbourline-logistics.example"),
     "portwatch-weekly.example": (1650, "Bluepeak Domains", "Portwatch Media", "ns1.bluepeak.example"),
@@ -47,7 +47,7 @@ Ctrl+Alt+Delete, then Change a password. We will never ask you to send it to us.
 
 Service Desk, ext. 4100""", {}),
 
-    ("RPT-02", 88, "Meridian Payroll", "payroll@" + LOOKALIKE, "priya.shah",
+    ("RPT-02", 88, "Cratewren Payroll", "payroll@" + LOOKALIKE, "priya.shah",
      "Action needed before Friday's pay run", PASS,
      f"""Hi Priya,
 
@@ -125,7 +125,7 @@ HL-20418, due this week, to our new account. The updated remittance letter is
 available through the link below. Our previous account closes on Friday, so
 payments sent there will be returned.
 
-https://documents.meridian-freight.example/remittance/HL-20418
+https://documents.crate-wren.example/remittance/HL-20418
 
 With thanks,
 Accounts Receivable, Harbourline Logistics""",
@@ -153,7 +153,7 @@ details. Please don't raise it with anyone else until the contract is signed.
 
 Elena""", {"reply_to": "elena.marsh@" + LOOKALIKE}),
 
-    ("RPT-11", 24, "Meridian HR", "hr@" + DOMAIN, "sam.okafor",
+    ("RPT-11", 24, "Cratewren HR", "hr@" + DOMAIN, "sam.okafor",
      "Holiday carry-over closes at month end", PASS,
      """Hi all,
 
@@ -173,7 +173,7 @@ http://{LOOKALIKE}/login
 
 Microsoft Suport""", {}),
 
-    ("RPT-13", 9, "Meridian IT Service Desk", "servicedesk@" + LOOKALIKE, "sam.okafor",
+    ("RPT-13", 9, "Cratewren IT Service Desk", "servicedesk@" + LOOKALIKE, "sam.okafor",
      "Re-register your authenticator this week", PASS,
      f"""Hi Sam,
 

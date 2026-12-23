@@ -19,19 +19,43 @@ LOOKUP = "http://127.0.0.1:8081/lookup/"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 app = Flask(__name__)
 
-PAGE = """<!doctype html><meta charset="utf-8"><title>Reported phishing queue</title>
-<style>body{font-family:sans-serif;margin:2rem;font-size:18px}table{border-collapse:collapse}
-td,th{border:1px solid #bbb;padding:.35rem .6rem;text-align:left}
-pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap;font-size:17px}</style>
+# Colours, font and logo come from the Cratewren brand kit; all are served locally.
+PAGE = """<!doctype html><html lang="en"><meta charset="utf-8"><title>Reported phishing queue</title>
+<link rel="icon" href="/static/brand/icon.svg">
+<style>
+@font-face{font-family:Archivo;src:url("/static/brand/Archivo.ttf") format("truetype");font-weight:100 900}
+:root{color-scheme:only light;--primary:#C4540F;--secondary:#23313F;--accent:#2BB3A3;--dark:#1C232B;--light:#F3F5F7;--line:#D5DBE1}
+body{margin:0;font-family:Archivo,sans-serif;font-size:18px;color:var(--dark);background:var(--light)}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 2rem;
+background:var(--secondary);border-bottom:4px solid var(--primary);color:#fff}
+header img{height:60px;display:block}
+header span{font-size:16px;letter-spacing:.04em}
+main{margin:1.5rem 2rem 2rem}
+h1{margin:0 0 .25rem;font-size:30px;color:var(--secondary)}
+h2{margin:1.5rem 0 .5rem;font-size:22px;color:var(--secondary)}
+p{margin:.25rem 0 1rem}
+a{color:#9A410B;font-weight:600}
+table{width:100%;border-collapse:collapse;background:#fff;box-shadow:0 1px 3px rgba(28,35,43,.18)}
+th,td{padding:.45rem .7rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--secondary);color:#fff;font-weight:600}
+table.list tbody tr:nth-child(even){background:#F8F9FB}
+table.list tbody tr:hover{background:#E6F6F4}
+table.headers th{width:14rem;background:#E9EDF1;color:var(--secondary);vertical-align:top}
+table.headers td{overflow-wrap:anywhere}
+pre{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;
+padding:1rem;white-space:pre-wrap;font-size:17px}
+</style>
+<header><img src="/static/brand/logo.svg" alt="Cratewren Logistics"><span>Security Operations</span></header>
+<main>
 """
 
 LIST = PAGE + """<h1>Reported phishing queue</h1><p>{{ rows|length }} messages</p>
-<table><tr><th>ID</th><th>From</th><th>Subject</th><th>SPF</th><th>DKIM</th><th>DMARC</th><th>Sender domain age</th></tr>
-{% for r in rows %}<tr><td><a href="/message/{{ r.id }}">{{ r.id }}</a></td><td>{{ r.sender }}</td><td>{{ r.subject }}</td>
-<td>{{ r.spf }}</td><td>{{ r.dkim }}</td><td>{{ r.dmarc }}</td><td>{{ r.age }}</td></tr>{% endfor %}</table>"""
+<table class="list"><thead><tr><th>ID</th><th>From</th><th>Subject</th><th>SPF</th><th>DKIM</th><th>DMARC</th><th>Sender domain age</th></tr></thead>
+<tbody>{% for r in rows %}<tr><td><a href="/message/{{ r.id }}">{{ r.id }}</a></td><td>{{ r.sender }}</td><td>{{ r.subject }}</td>
+<td>{{ r.spf }}</td><td>{{ r.dkim }}</td><td>{{ r.dmarc }}</td><td>{{ r.age }}</td></tr>{% endfor %}</tbody></table>"""
 
 DETAIL = PAGE + """<p><a href="/">Back to queue</a></p><h1>{{ r.id }}: {{ r.subject }}</h1>
-<table>{% for k, v in headers %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
+<table class="headers">{% for k, v in headers %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
 <h2>Domain registration</h2>{% for d in domains %}<pre>{{ d }}</pre>{% endfor %}
 <h2>Message text</h2><pre>{{ body }}</pre>"""
 
