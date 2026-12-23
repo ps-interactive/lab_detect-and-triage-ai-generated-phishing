@@ -20,9 +20,9 @@ OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 app = Flask(__name__)
 
 PAGE = """<!doctype html><meta charset="utf-8"><title>Reported phishing queue</title>
-<style>body{font-family:sans-serif;margin:2rem}table{border-collapse:collapse}
+<style>body{font-family:sans-serif;margin:2rem;font-size:18px}table{border-collapse:collapse}
 td,th{border:1px solid #bbb;padding:.35rem .6rem;text-align:left}
-pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap}</style>
+pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap;font-size:17px}</style>
 """
 
 LIST = PAGE + """<h1>Reported phishing queue</h1><p>{{ rows|length }} messages</p>
