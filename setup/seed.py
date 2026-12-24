@@ -31,6 +31,9 @@ DOMAINS = {
     "cobalt-reefer.example": (21, "Northgate Registry Services", "Cobalt Reefer Services Ltd", "ns1.cobalt-reefer.example"),
 }
 
+# Host names used in links, all on one attacker server.
+HOSTS = {f"{name}.{LOOKALIKE}": "198.51.100.23" for name in ("portal", "signin", "documents")}
+
 PASS = ("pass", "pass", "pass")
 SPOOF = ("fail", "none", "fail")
 FORWARDED = ("fail", "pass", "pass")
@@ -263,6 +266,7 @@ def write_domains():
         }
     (LAB_DIR / "data").mkdir(exist_ok=True)
     (LAB_DIR / "data" / "domains.json").write_text(json.dumps(records, indent=2), encoding="utf-8")
+    (LAB_DIR / "data" / "hosts.json").write_text(json.dumps(HOSTS, indent=2), encoding="utf-8")
 
 
 def main():

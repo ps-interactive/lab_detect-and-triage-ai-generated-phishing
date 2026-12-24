@@ -1,6 +1,7 @@
 """Shared helpers for the lab scripts: read the mailbox and query the domain lookup."""
 import json
 import mailbox
+import urllib.error
 import urllib.request
 from email import message_from_bytes, policy
 from email.utils import parseaddr
@@ -38,6 +39,17 @@ def lookup(domain):
     """Registration record for a domain, including 'age_days'."""
     with _OPENER.open("http://127.0.0.1:8081/lookup/" + domain, timeout=5) as response:
         return json.load(response)
+
+
+def resolve(host):
+    """IP address of a host name, or None if it has no address record."""
+    try:
+        with _OPENER.open("http://127.0.0.1:8081/resolve/" + host, timeout=5) as response:
+            return json.load(response)["address"]
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
 
 
 def answer_key():

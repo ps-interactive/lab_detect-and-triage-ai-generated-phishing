@@ -5,5 +5,5 @@
   {"id": 4, "claim": "RPT-06 asks for gift cards", "check": "body", "message": "RPT-06", "expected": "gift cards"},
   {"id": 5, "claim": "RPT-08 is from Harbourline's domain", "check": "sender", "message": "RPT-08", "expected": "harbourline-logistics.example"},
   {"id": 6, "claim": "RPT-12 was sent from crate-wren.example", "check": "sender", "message": "RPT-12", "expected": "crate-wren.example"},
-  {"id": 7, "claim": "RPT-13 links to 203.0.113.45", "check": "body", "message": "RPT-13", "expected": "203.0.113.45"}
+  {"id": 7, "claim": "RPT-13 links to 203.0.113.45", "check": "resolves", "message": "RPT-13", "expected": "203.0.113.45"}
 ]
